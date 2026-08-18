@@ -24,35 +24,35 @@ const marqueeWords = [
 const lyricSelections = [
   {
     title: "You'll See",
-    excerpt: "總有些遺憾要學會放開",
+    lines: ["多年時光都溫柔經過", "笑著淚流"],
     year: "2006",
     album: "我想你會變成這樣都是我害的",
     musicUrl: "https://music.apple.com/tw/album/1373203699",
   },
   {
     title: "我又再度依戀上昨天",
-    excerpt: "伸出的手，只觸到荒涼",
+    lines: ["快樂有雙翅膀", "只觸到荒涼"],
     year: "2006",
     album: "我想你會變成這樣都是我害的",
     musicUrl: "https://music.apple.com/tw/album/1373203699",
   },
   {
     title: "瘋狂的豬",
-    excerpt: "有愛，可以解決所有困難",
+    lines: ["Time passes me by", "有愛，可以解決所有困難"],
     year: "2006",
     album: "我想你會變成這樣都是我害的",
     musicUrl: "https://music.apple.com/tw/album/1373203699",
   },
   {
     title: "Sideshow Bob",
-    excerpt: "沉默是我的心意",
+    lines: ["沉默是我的心意", "只是有些夢想遺失了"],
     year: "2006",
     album: "我想你會變成這樣都是我害的",
     musicUrl: "https://music.apple.com/tw/album/1373203699",
   },
   {
     title: "季後賽",
-    excerpt: "自由且寂寞，走散也是一種承諾",
+    lines: ["自由且寂寞", "走散也是一種承諾"],
     year: "2009",
     album: "如果看見地獄，我就不怕魔鬼",
     musicUrl: "https://music.apple.com/tw/album/1388258063",
@@ -325,7 +325,15 @@ export default function Home() {
                 TAKE {String(index + 1).padStart(2, "0")} · {lyric.year}
               </span>
               <blockquote>
-                <p>「{lyric.excerpt}」</p>
+                <p>
+                  {lyric.lines.map((line, lineIndex) => (
+                    <span className="lyric-line" key={line}>
+                      {lineIndex === 0 && "「"}
+                      {line}
+                      {lineIndex === lyric.lines.length - 1 && "」"}
+                    </span>
+                  ))}
+                </p>
               </blockquote>
               <div className="lyric-meta">
                 <div>
