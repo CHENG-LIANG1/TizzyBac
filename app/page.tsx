@@ -21,6 +21,44 @@ const marqueeWords = [
   "黑色氣球", "公路", "煙", "TIZZY BAC", "DISCOGRAPHY", "2003—2026",
 ];
 
+const lyricSelections = [
+  {
+    title: "You'll See",
+    excerpt: "總有些遺憾要學會放開",
+    year: "2006",
+    album: "我想你會變成這樣都是我害的",
+    musicUrl: "https://music.apple.com/tw/album/1373203699",
+  },
+  {
+    title: "我又再度依戀上昨天",
+    excerpt: "伸出的手，只觸到荒涼",
+    year: "2006",
+    album: "我想你會變成這樣都是我害的",
+    musicUrl: "https://music.apple.com/tw/album/1373203699",
+  },
+  {
+    title: "瘋狂的豬",
+    excerpt: "有愛，可以解決所有困難",
+    year: "2006",
+    album: "我想你會變成這樣都是我害的",
+    musicUrl: "https://music.apple.com/tw/album/1373203699",
+  },
+  {
+    title: "Sideshow Bob",
+    excerpt: "沉默是我的心意",
+    year: "2006",
+    album: "我想你會變成這樣都是我害的",
+    musicUrl: "https://music.apple.com/tw/album/1373203699",
+  },
+  {
+    title: "季後賽",
+    excerpt: "自由且寂寞，走散也是一種承諾",
+    year: "2009",
+    album: "如果看見地獄，我就不怕魔鬼",
+    musicUrl: "https://music.apple.com/tw/album/1388258063",
+  },
+];
+
 const members = [
   {
     name: "陳惠婷",
@@ -180,6 +218,7 @@ export default function Home() {
         <a className="wordmark" href="#top" aria-label="回到首頁">TIZZY BAC</a>
         <nav aria-label="主要導覽">
           <a href="#index">作品索引</a><span>/</span>
+          <a href="#lyrics">歌詞</a><span>/</span>
           <a href="#history">歷程</a><span>/</span>
           <a href="#members">團員</a><span>/</span>
           <a href="#about">關於</a>
@@ -267,6 +306,43 @@ export default function Home() {
           aria-hidden="true"
         >
           {hoveredRelease && <CoverArt release={hoveredRelease} />}
+        </div>
+      </section>
+
+      <section className="lyrics-section" id="lyrics" aria-labelledby="lyrics-title">
+        <div className="section-heading">
+          <div>
+            <h2 id="lyrics-title">歌詞選段</h2>
+            <span>SELECTED LINES · 五首歌，五個仍留在心裡的句子</span>
+          </div>
+          <p>像翻開一頁寫滿鉛筆記號的歌詞本，讓那些沒有說完的話暫時停在這裡。</p>
+        </div>
+
+        <div className="lyric-grid">
+          {lyricSelections.map((lyric, index) => (
+            <article className="lyric-card" key={lyric.title}>
+              <span className="lyric-cue">
+                TAKE {String(index + 1).padStart(2, "0")} · {lyric.year}
+              </span>
+              <blockquote>
+                <p>「{lyric.excerpt}」</p>
+              </blockquote>
+              <div className="lyric-meta">
+                <div>
+                  <cite>{lyric.title}</cite>
+                  <span>《{lyric.album}》</span>
+                </div>
+                <a
+                  href={lyric.musicUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`在 Apple Music 聆聽 ${lyric.title}`}
+                >
+                  LISTEN ↗
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

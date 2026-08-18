@@ -471,6 +471,110 @@ main { min-height: 100vh; }
 .scene-links a:hover, .scene-links button:hover { color: var(--bone); border-color: var(--acid); }
 .scene-links button { margin-left: auto; color: var(--sage); }
 
+/* ---------- selected lyrics ---------- */
+.lyrics-section {
+  padding: clamp(64px, 9vw, 130px) clamp(24px, 5vw, 84px) clamp(80px, 10vw, 150px);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 78px;
+  background:
+    linear-gradient(105deg, rgba(75, 85, 39, 0.18), transparent 42%),
+    repeating-linear-gradient(0deg, transparent 0 47px, rgba(153, 160, 124, 0.035) 47px 48px);
+}
+.lyric-grid {
+  margin-top: clamp(34px, 4vw, 58px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(220px, auto)) minmax(250px, auto);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.lyric-card {
+  min-width: 0;
+  padding: clamp(24px, 3vw, 46px);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgba(8, 10, 5, 0.5);
+  transition: background 240ms ease;
+}
+.lyric-card:nth-child(1) { grid-column: 1 / 8; grid-row: 1 / 3; }
+.lyric-card:nth-child(2) { grid-column: 8 / 13; grid-row: 1; }
+.lyric-card:nth-child(3) { grid-column: 8 / 13; grid-row: 2; }
+.lyric-card:nth-child(4) { grid-column: 1 / 7; grid-row: 3; }
+.lyric-card:nth-child(5) { grid-column: 7 / 13; grid-row: 3; }
+.lyric-card:hover { background: rgba(75, 85, 39, 0.17); }
+.lyric-card::before {
+  content: "“";
+  position: absolute;
+  top: -0.24em;
+  right: 0.05em;
+  color: rgba(217, 225, 105, 0.06);
+  font: 500 clamp(10rem, 20vw, 20rem)/1 var(--serif);
+  pointer-events: none;
+}
+.lyric-cue {
+  position: relative;
+  z-index: 1;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.28em;
+  color: var(--acid);
+}
+.lyric-card blockquote {
+  position: relative;
+  z-index: 1;
+  margin: auto 0;
+  padding: clamp(28px, 4vw, 60px) 0;
+}
+.lyric-card blockquote p {
+  max-width: 12em;
+  margin: 0;
+  color: var(--bone);
+  font: 500 clamp(1.8rem, 3.4vw, 3.8rem)/1.38 var(--serif);
+  letter-spacing: 0.015em;
+  text-wrap: balance;
+}
+.lyric-card:first-child blockquote p {
+  max-width: 9em;
+  font-size: clamp(2.8rem, 5.2vw, 6rem);
+  line-height: 1.25;
+}
+.lyric-meta {
+  position: relative;
+  z-index: 1;
+  padding-top: 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  border-top: 1px solid rgba(153, 160, 124, 0.24);
+}
+.lyric-meta cite {
+  display: block;
+  color: #cdd0b8;
+  font: 500 clamp(1rem, 1.5vw, 1.3rem)/1.3 var(--serif);
+  font-style: normal;
+}
+.lyric-meta > div > span {
+  display: block;
+  margin-top: 7px;
+  color: var(--sage);
+  font: 500 9px/1.5 var(--mono);
+  letter-spacing: 0.12em;
+}
+.lyric-meta a {
+  flex: 0 0 auto;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--moss);
+  color: var(--acid);
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.16em;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.lyric-meta a:hover { color: var(--bone); border-color: var(--acid); }
+
 /* ---------- about ---------- */
 .about {
   display: grid;
@@ -678,6 +782,12 @@ footer p { margin: 0; color: var(--sage); font: 500 10px/1.7 var(--mono); letter
   .scene-info { border-left: 0; border-top: 1px solid var(--line); }
   .scene-tracks { overflow: visible; }
   .section-heading > p { display: none; }
+  .lyric-grid { grid-template-rows: repeat(3, minmax(210px, auto)); }
+  .lyric-card:nth-child(1) { grid-column: 1 / 8; grid-row: 1 / 3; }
+  .lyric-card:nth-child(2) { grid-column: 8 / 13; grid-row: 1; }
+  .lyric-card:nth-child(3) { grid-column: 8 / 13; grid-row: 2; }
+  .lyric-card:nth-child(4) { grid-column: 1 / 7; grid-row: 3; }
+  .lyric-card:nth-child(5) { grid-column: 7 / 13; grid-row: 3; }
   .member-grid { grid-template-columns: 1fr; }
   .member-card { min-height: auto; }
   .member-card:not(:last-child) { border-right: 0; border-bottom: 1px solid var(--line); }
@@ -715,7 +825,13 @@ footer p { margin: 0; color: var(--sage); font: 500 10px/1.7 var(--mono); letter
   .scene { padding: 14px; }
   .scene-panel { max-height: calc(100svh - 28px); }
   .scene-links button { margin-left: 0; }
-  .history-section, .members-section, .tours-section { padding: 56px 20px; }
+  .lyrics-section, .history-section, .members-section, .tours-section { padding: 56px 20px; }
+  .lyric-grid { grid-template-columns: 1fr; grid-template-rows: none; }
+  .lyric-card:nth-child(n) { grid-column: 1; grid-row: auto; min-height: 240px; }
+  .lyric-card:first-child { min-height: 340px; }
+  .lyric-card blockquote p { font-size: clamp(1.8rem, 8vw, 2.6rem); }
+  .lyric-card:first-child blockquote p { font-size: clamp(2.5rem, 11vw, 4rem); }
+  .lyric-meta { align-items: flex-start; }
   .milestone-list li { grid-template-columns: 64px 22px 1fr; gap: 10px; padding: 16px 2px; }
   .milestone-year { font-size: 1.15rem; }
   .milestone-dot { width: 7px; height: 7px; margin-top: 6px; }
